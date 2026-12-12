@@ -294,7 +294,12 @@ export function PhotoFrame({ moments }: { moments: Moment[] }) {
         else if (k === "pause") setPaused((p) => !p);
         touchMenu();
       } else {
-        if (k === "back") return; // deixa o "voltar" da TV sair do app normalmente
+        if (k === "back") {
+          // No app da TV Samsung, "voltar" fecha o quadro. No navegador, deixa o comportamento normal.
+          const tz = (window as unknown as { tizen?: { application: { getCurrentApplication: () => { exit: () => void } } } }).tizen;
+          if (!tz) return;
+          tz.application.getCurrentApplication().exit();
+        }
         if (k === "ok" || k === "menu" || k === "up" || k === "down") openMenu();
         else if (k === "right") go(1);
         else if (k === "left") go(-1);
