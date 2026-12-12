@@ -1,0 +1,186 @@
+/* ---------- Modo porta-retrato (TV, tablet, celular) ----------
+   Medidas em vmin para ficar igual numa TV de 4K ou num celular. */
+
+.qd {
+  position: fixed; inset: 0; overflow: hidden; user-select: none;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-body); color: #fff;
+}
+.qd-wall {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255,236,210,.10), rgba(0,0,0,0) 70%),
+    linear-gradient(180deg, #2a2521, #15120f);
+}
+.qd-idle, .qd-idle * { cursor: none !important; }
+.qd-empty { font-size: 3vmin; opacity: .7; }
+
+/* Moldura > paspatur > foto */
+.qd-frame {
+  position: relative; display: flex;
+  width: calc(100vw - 7vmin); height: calc(100vh - 7vmin);
+  transition: padding .5s ease, width .5s ease, height .5s ease;
+}
+.qd-mat { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.qd-photo { position: relative; flex: 1; overflow: hidden; background: #0d0d0d; min-height: 0; }
+
+/* Madeira */
+.frame-madeira .qd-frame {
+  padding: 3.4vmin;
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 2px, rgba(0,0,0,0) 2px 7px, rgba(255,255,255,.04) 7px 9px, rgba(0,0,0,0) 9px 15px),
+    linear-gradient(135deg, #8a5a34, #5b3820 45%, #7a4c2b 70%, #4a2d18);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,220,180,.18), inset .5vmin .5vmin 1vmin rgba(255,210,160,.25), inset -.6vmin -.6vmin 1.2vmin rgba(0,0,0,.45),
+    0 2vmin 5vmin rgba(0,0,0,.6), 0 .4vmin 1vmin rgba(0,0,0,.4);
+}
+.frame-madeira .qd-mat { padding: 3.6vmin; background: #f3eee3; box-shadow: inset .3vmin .3vmin .8vmin rgba(0,0,0,.35); }
+.frame-madeira .qd-photo { box-shadow: 0 0 0 .25vmin #d9d1bf, 0 0 0 .5vmin #fbf8f1; }
+
+/* Branca com paspatur largo */
+.frame-branca .qd-frame {
+  padding: 1.3vmin; background: linear-gradient(135deg, #ffffff, #e9e9e9);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 2vmin 5vmin rgba(0,0,0,.55);
+}
+.frame-branca .qd-mat { padding: 6vmin; background: #fdfdfb; box-shadow: inset .2vmin .2vmin .6vmin rgba(0,0,0,.18); }
+.frame-branca .qd-photo { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+
+/* Dourada */
+.frame-dourada .qd-frame {
+  padding: 3.8vmin;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%, rgba(0,0,0,.18) 60%, rgba(255,255,255,.2)),
+    linear-gradient(90deg, #b8862f, #f3d27a 25%, #a6771f 50%, #f0cf74 75%, #b08128);
+  box-shadow:
+    inset 0 0 0 .5vmin rgba(120,80,10,.55), inset 0 0 0 1vmin rgba(255,235,170,.55), inset 0 0 0 1.6vmin rgba(140,95,20,.5),
+    inset 0 0 0 2.4vmin rgba(255,226,140,.35), inset -.6vmin -.6vmin 1.4vmin rgba(60,35,0,.45),
+    0 2vmin 5vmin rgba(0,0,0,.6);
+}
+.frame-dourada .qd-mat { padding: 3vmin; background: #23332b; box-shadow: inset .3vmin .3vmin 1vmin rgba(0,0,0,.6); }
+.frame-dourada .qd-photo { box-shadow: 0 0 0 .3vmin #c9a14a; }
+
+/* Galeria preta com paspatur de linho */
+.frame-preta .qd-frame { padding: 1.2vmin; background: #0d0d0e; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 2vmin 5vmin rgba(0,0,0,.7); }
+.frame-preta .qd-mat {
+  padding: 5vmin;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 1px, rgba(0,0,0,0) 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 1px, rgba(0,0,0,0) 1px 3px), #ebe6dc;
+  box-shadow: inset .25vmin .25vmin .7vmin rgba(0,0,0,.3);
+}
+
+/* Polaroid */
+.frame-polaroid .qd-frame {
+  height: min(calc(100vh - 8vmin), calc((100vw - 8vmin) / .9)); width: auto; aspect-ratio: .9;
+  transform: rotate(-1.2deg);
+}
+.frame-polaroid .qd-mat {
+  padding: 3vmin 3vmin 0; background: var(--paper);
+  box-shadow: 0 .2vmin .3vmin rgba(0,0,0,.15), 0 2.4vmin 5vmin rgba(0,0,0,.55);
+}
+.frame-polaroid .qd-photo { flex: 1; }
+.qd-pola-text {
+  height: 15%; min-height: 15%; display: flex; flex-direction: column; justify-content: center; gap: .4vmin;
+  color: var(--paper-ink); padding: 0 .6vmin; animation: qd-fade 1.2s ease both;
+}
+.qd-pola-text b { font-family: var(--f-hand); font-weight: 600; font-size: 5.2vmin; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qd-pola-text span { font-family: var(--f-mono); font-size: 1.6vmin; color: #7a7a86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Sem moldura */
+.frame-nenhuma .qd-frame { width: 100vw; height: 100vh; }
+
+/* ---------- Slides ---------- */
+.qd-slide { position: absolute; inset: 0; overflow: hidden; }
+.qd-slide.in { z-index: 2; animation: qd-fade 1.4s ease both; }
+.qd-slide.out { z-index: 1; }
+@keyframes qd-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.qd-back {
+  position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover;
+  filter: blur(4vmin) brightness(.55) saturate(1.2);
+}
+.qd-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fit-preencher .qd-media { object-fit: cover; }
+.fit-preencher .qd-back { display: none; }
+
+/* Movimento lento (Ken Burns) nas fotos */
+.qd-slide .kb { animation: qd-kb-a var(--kb, 10s) ease-out both; }
+.qd-slide.kb-b .kb { animation-name: qd-kb-b; }
+@keyframes qd-kb-a { from { transform: scale(1); } to { transform: scale(1.07) translate(-1%, -1%); } }
+@keyframes qd-kb-b { from { transform: scale(1.07) translate(1%, 0); } to { transform: scale(1); } }
+
+/* Arte de exemplo enquanto não há foto real */
+.qd-art { overflow: hidden; }
+.qd-art .art-icon { width: 14vmin; max-width: none; }
+.qd-art .art-stamp { display: none; }
+.qd-sample {
+  position: absolute; top: 2vmin; left: 2vmin; z-index: 2; font-family: var(--f-mono); font-size: 1.4vmin;
+  letter-spacing: .1em; text-transform: uppercase; padding: .4vmin 1vmin; border-radius: 99px; background: rgba(0,0,0,.28); color: rgba(255,255,255,.85);
+}
+
+/* Legenda */
+.qd-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 9vmin 3.5vmin 2.8vmin;
+  display: flex; flex-direction: column; gap: .6vmin;
+  background: linear-gradient(0deg, rgba(0,0,0,.62), rgba(0,0,0,0));
+  animation: qd-cap 1.6s .5s ease both;
+}
+.qd-cap b { font-family: var(--f-hand); font-weight: 600; font-size: 5.4vmin; line-height: 1; text-shadow: 0 .2vmin 1vmin rgba(0,0,0,.5); }
+.qd-cap span { font-size: 2vmin; opacity: .9; letter-spacing: .01em; }
+@keyframes qd-cap { from { opacity: 0; transform: translateY(1.5vmin); } to { opacity: 1; transform: none; } }
+
+/* Relógio */
+.qd-clock {
+  position: absolute; top: 2.4vmin; right: 3vmin; z-index: 3; text-align: right;
+  display: flex; flex-direction: column; text-shadow: 0 .2vmin 1.2vmin rgba(0,0,0,.6);
+}
+.qd-clock b { font-family: var(--f-display); font-weight: 500; font-size: 6vmin; line-height: 1; letter-spacing: -.02em; }
+.qd-clock span { font-size: 1.8vmin; opacity: .9; }
+
+/* Avisos */
+.qd-badge {
+  position: absolute; top: 3vmin; left: 50%; transform: translateX(-50%); z-index: 5;
+  padding: .8vmin 2vmin; border-radius: 99px; background: rgba(0,0,0,.6); font-size: 2vmin;
+}
+.qd-hint {
+  position: absolute; top: 2.5vmin; left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; gap: 3vmin; padding: 1.4vmin 3vmin; border-radius: 99px; white-space: nowrap;
+  background: rgba(10,10,12,.72); font-size: max(13px, 2vmin); animation: qd-hint 7s ease both;
+}
+.qd-hint kbd { font-family: var(--f-mono); font-size: .85em; padding: .1em .5em; border-radius: .4em; background: rgba(255,255,255,.16); }
+@keyframes qd-hint { 0% { opacity: 0; } 8%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Menu de opções (navegável pelo controle) ---------- */
+.qd-menu {
+  position: absolute; z-index: 10; width: min(92vw, 78vmin); max-height: 92vh; overflow: auto;
+  padding: 3vmin 3.2vmin 2.4vmin; border-radius: 2.4vmin;
+  background: rgba(16,16,20,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 3vmin 8vmin rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08);
+  font-size: max(15px, 2.4vmin); animation: qd-fade .25s ease both;
+}
+.qd-menu h2 { margin: 0 0 1.6vmin; font-family: var(--f-display); font-size: 1.5em; font-weight: 700; }
+.qd-menu h2 small { font-family: var(--f-hand); font-weight: 500; font-size: .9em; color: var(--sun); margin-left: .3em; }
+.qd-menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5vmin; }
+.qd-menu li {
+  display: flex; align-items: center; justify-content: space-between; gap: 2vmin;
+  padding: .9vmin 1.4vmin; border-radius: 1.2vmin; transition: background .15s;
+}
+.qd-menu li.on { background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 .25vmin var(--sun); }
+.qd-row-label { opacity: .85; }
+.qd-row-ctl { display: flex; align-items: center; gap: .6vmin; }
+.qd-row-ctl button { background: none; border: 0; padding: .3em .5em; border-radius: .5em; color: #fff; font-size: 1em; }
+.qd-row-ctl button:hover { background: rgba(255,255,255,.12); }
+.qd-row-value { font-weight: 600; min-width: 11em; text-align: center; }
+.qd-menu li:not(.on) .qd-row-ctl button[aria-label] { opacity: .35; }
+.qd-menu-foot {
+  margin: 2vmin 0 0; display: flex; justify-content: space-between; align-items: center; gap: 2vmin;
+  font-size: .75em; opacity: .75;
+}
+.qd-menu-foot button { background: rgba(255,255,255,.14); border: 0; border-radius: 99px; padding: .5em 1.1em; color: #fff; font-size: 1.15em; }
+
+@media (max-width: 600px) {
+  .qd-row-value { min-width: 0; }
+  .qd-menu li { flex-wrap: wrap; gap: .4vmin; }
+  .qd-row-ctl { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qd-slide .kb { animation: none; }
+}
