@@ -15,6 +15,16 @@ npm run dev
 
 Abra http://localhost:3000. Para forçar um modo: `?modo=rio` ou `?modo=album`.
 
+## Porta-retrato (Smart TV, tablet, celular)
+
+Abra `/quadro` no navegador da TV (ou espelhe/transmita a aba do Chrome para a TV). A tela vira um quadro com moldura e as fotos e vídeos passam sozinhos.
+
+- Molduras: madeira, branca com paspatur, dourada, galeria preta, polaroid ou sem moldura.
+- Ordem: do nascimento até hoje ou aleatória. Tempo de cada foto: 5 a 60 segundos. Vídeos tocam até o fim (no máximo 90 s).
+- Controle remoto: `OK` abre as opções, `◀ ▶` trocam a foto, `⏯` pausa, `Voltar` fecha o menu. No celular: toque abre as opções, deslize troca a foto.
+- As escolhas ficam salvas no aparelho. Para deixar um favorito pronto na TV: `/quadro?moldura=dourada&ordem=aleatoria&tempo=12`.
+- A tela não apaga enquanto o quadro está aberto (Wake Lock, quando o navegador suporta).
+
 ## Configurar
 
 Datas e nome ficam em `src/config.ts` (os valores atuais são de exemplo).
