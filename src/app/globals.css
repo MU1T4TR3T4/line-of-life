@@ -186,3 +186,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0s !important; }
 }
+
+/* ---------- Google Drive ---------- */
+.art-play { position: absolute; inset: auto 6px 6px auto; width: 26px; color: #fff; pointer-events: none; filter: drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
+.art-play svg { width: 100%; display: block; }
+.drv-fab {
+  position: fixed; z-index: 60; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 999px;
+  background: var(--night); color: #fff; font: 600 14px var(--f-body); box-shadow: 0 8px 24px rgba(10,15,29,.35); cursor: pointer;
+}
+.drv-fab svg { width: 20px; height: 20px; }
+.drv-fab.on { background: rgba(10,15,29,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-weight: 500; }
+.drv-veil { position: fixed; inset: 0; z-index: 80; background: rgba(10,15,29,.55); display: grid; align-items: end; justify-items: center; }
+.drv-sheet {
+  position: relative; width: min(100%, 460px); background: var(--paper); color: var(--paper-ink);
+  border-radius: 22px 22px 0 0; padding: 22px 20px max(22px, env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,.3);
+}
+@media (min-width: 600px) { .drv-veil { align-items: center; } .drv-sheet { border-radius: 22px; } }
+.drv-sheet h2 { margin: 0 40px 10px 0; font: 800 1.45rem/1.1 var(--f-display); }
+.drv-sheet p { margin: 0 0 14px; line-height: 1.45; color: #4a4a58; }
+.drv-sheet form { display: flex; gap: 8px; margin-bottom: 10px; }
+.drv-sheet input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; font-size: 16px; border: 1.5px solid #d6d3cc; border-radius: 12px; background: #fff; color: inherit; }
+.drv-go { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--coral); color: #fff; font: 700 15px var(--f-body); cursor: pointer; }
+.drv-sheet > .drv-go { width: 100%; }
+.drv-ghost { flex: 1; min-height: 44px; border: 1.5px solid #d6d3cc; border-radius: 12px; background: transparent; color: inherit; font: 600 14px var(--f-body); cursor: pointer; }
+.drv-row { display: flex; gap: 8px; margin-top: 8px; }
+.drv-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #eeebe4; color: inherit; font-size: 16px; cursor: pointer; }
+.drv-link { display: inline-block; padding: 10px 0; color: var(--sky); font-weight: 600; }
+.drv-list { list-style: none; margin: 4px 0 0; padding: 0; max-height: 40vh; overflow-y: auto; }
+.drv-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 10px; border: 0; border-bottom: 1px solid #ece9e2; background: none; color: inherit; font: 500 16px var(--f-body); text-align: left; cursor: pointer; }
+.drv-list svg { width: 20px; height: 20px; flex: none; color: var(--teal); }
+.drv-empty { padding: 12px 0; color: #777; }
+.drv-err { color: #c0392b !important; font-weight: 600; margin-top: 10px !important; }
+.drv-prog p { font-weight: 600; color: var(--paper-ink); }
+.drv-bar { height: 8px; border-radius: 4px; background: #ece9e2; overflow: hidden; }
+.drv-bar span { display: block; height: 100%; background: var(--teal); transition: width .6s ease; }
+.lb-vplay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; }
+.lb-vplay button { width: 72px; height: 72px; border: 0; border-radius: 50%; background: rgba(0,0,0,.35); color: #fff; padding: 0; cursor: pointer; }
+.lb-vplay button svg { width: 100%; height: 100%; }
+.lb-vpct { font: 600 16px var(--f-mono); }
+.lb-vplay a { color: #fff; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.lb-verr { max-width: 80%; color: #fff; background: rgba(192,57,43,.85); padding: 4px 8px; border-radius: 6px; font-size: 13px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .drv-bar span { transition: none; } }
+@media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
+  .drv-fab { left: auto; bottom: auto; right: max(24px, env(safe-area-inset-right)); top: 112px; }
+}

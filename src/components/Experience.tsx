@@ -4,6 +4,7 @@ import { LayoutGroup } from "motion/react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { Moment } from "@/lib/types";
 import { Album } from "./Album";
+import { DriveConnect, useDrive } from "./DriveConnect";
 import { Lightbox } from "./Lightbox";
 import { River } from "./River";
 
@@ -27,7 +28,12 @@ function getMode(): Mode {
 export function Experience({ moments }: { moments: Moment[] }) {
   const mode = useSyncExternalStore<Mode | null>(subscribe, getMode, () => null);
   const [openId, setOpenId] = useState<string | null>(null);
-  const sorted = useMemo(() => [...moments].sort((a, b) => a.date.localeCompare(b.date)), [moments]);
+  const drive = useDrive();
+  const source = drive?.moments.length ? drive.moments : moments;
+  const sorted = useMemo(
+    () => [...source].sort((a, b) => a.date.localeCompare(b.date) || (a.ts ?? 0) - (b.ts ?? 0)),
+    [source],
+  );
 
   if (!mode) return <div className="splash" aria-hidden />;
 
@@ -39,6 +45,7 @@ export function Experience({ moments }: { moments: Moment[] }) {
         <Album moments={sorted} onOpen={setOpenId} />
       )}
       <Lightbox moments={sorted} openId={openId} onChange={setOpenId} />
+      {!openId && <DriveConnect />}
     </LayoutGroup>
   );
 }

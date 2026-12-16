@@ -4,14 +4,60 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Moment } from "@/lib/types";
 import { ageLabel, formatLong, parseDate } from "@/lib/dates";
-import { HeartIcon, PhotoArt } from "./PhotoArt";
+import { HeartIcon, PhotoArt, PlayIcon } from "./PhotoArt";
+import { ensureToken } from "./DriveConnect";
+import { videoBlobUrl } from "@/lib/drive/sync";
 
 const SOURCE: Record<Moment["dateSource"], string> = {
   exif: "Data lida da própria foto",
   "nome-do-arquivo": "Data tirada do nome do arquivo",
   gestacao: "Data calculada pela semana de gestação",
   manual: "Data ajustada à mão",
+  video: "Data gravada dentro do vídeo",
+  drive: "Data em que o arquivo foi para o Drive (o arquivo não tinha data própria)",
 };
+
+const blobs = new Map<string, string>();
+
+/** Vídeo do Drive: baixa só quando a pessoa toca no play e guarda enquanto a página estiver aberta. */
+function DriveVideo({ m }: { m: Moment }) {
+  const [src, setSrc] = useState(() => blobs.get(m.driveId!) ?? null);
+  const [pct, setPct] = useState<number | null>(null);
+  const [err, setErr] = useState("");
+
+  const play = async () => {
+    setErr("");
+    setPct(0);
+    try {
+      const token = await ensureToken();
+      const url = await videoBlobUrl(token, m.driveId!, (got, total) => setPct(total ? Math.round((got / total) * 100) : null));
+      blobs.set(m.driveId!, url);
+      setSrc(url);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setPct(null);
+    }
+  };
+
+  if (src) return <video className="art art-img" src={src} controls autoPlay playsInline />;
+  return (
+    <>
+      <PhotoArt m={m} big />
+      <div className="lb-vplay" onClick={(e) => e.stopPropagation()}>
+        <button type="button" onClick={play} disabled={pct !== null} aria-label="Tocar vídeo">
+          {pct !== null ? <span className="lb-vpct">{pct}%</span> : <PlayIcon />}
+        </button>
+        {err && <span className="lb-verr">{err}</span>}
+        {m.webViewLink && (
+          <a href={m.webViewLink} target="_blank" rel="noreferrer">
+            abrir no Drive
+          </a>
+        )}
+      </div>
+    </>
+  );
+}
 
 interface Props {
   moments: Moment[];
@@ -97,7 +143,9 @@ export function Lightbox({ moments, openId, onChange }: Props) {
                 lastTap.current = now;
               }}
             >
-              {m.type === "video" && m.url ? (
+              {m.driveId && m.isVideo ? (
+                <DriveVideo key={m.id} m={m} />
+              ) : m.type === "video" && m.url ? (
                 <video className="art art-img" src={m.url} controls autoPlay playsInline />
               ) : (
                 <PhotoArt m={m} big />
@@ -126,7 +174,7 @@ export function Lightbox({ moments, openId, onChange }: Props) {
               </div>
               <div className="lb-src">
                 {SOURCE[m.dateSource]}
-                {m.type === "video" && !m.url ? " · vídeo de exemplo" : ""}
+                {m.type === "video" && !m.url && !m.driveId ? " · vídeo de exemplo" : ""}
               </div>
             </div>
             <div className="lb-actions">

@@ -13,9 +13,19 @@ export interface Moment {
   /** Arquivo original (foto grande ou vídeo) */
   url?: string;
   /** Onde a data foi encontrada */
-  dateSource: "exif" | "nome-do-arquivo" | "gestacao" | "manual";
+  dateSource: "exif" | "nome-do-arquivo" | "gestacao" | "manual" | "video" | "drive";
   place?: string;
   people?: string[];
   /** Matiz usado na arte de exemplo enquanto não há foto real */
   hue?: number;
+  /** Arquivo no Google Drive (quando o momento veio de lá) */
+  driveId?: string;
+  /** Foto grande vinda do Drive */
+  bigUrl?: string;
+  /** Link para abrir o arquivo no app do Drive */
+  webViewLink?: string;
+  /** Vídeo de verdade (um ultrassom também pode ser vídeo) */
+  isVideo?: boolean;
+  /** Momento exato, para ordenar fotos do mesmo dia */
+  ts?: number;
 }

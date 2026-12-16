@@ -1,11 +1,31 @@
+import { useState } from "react";
 import type { Moment } from "@/lib/types";
 import { gestationWeek, parseDate } from "@/lib/dates";
 
 /** A imagem da foto. Enquanto não há foto real, desenha uma arte de exemplo. */
 export function PhotoArt({ m, big = false }: { m: Moment; big?: boolean }) {
-  if (m.thumbUrl) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img className="art art-img" src={big && m.url && m.type !== "video" ? m.url : m.thumbUrl} alt={m.caption} draggable={false} />;
+  const [broken, setBroken] = useState<string | null>(null);
+  const src = big ? (m.bigUrl ?? (m.url && m.type !== "video" ? m.url : m.thumbUrl)) : m.thumbUrl;
+  if (src && broken !== src) {
+    return (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="art art-img"
+          src={src}
+          alt={m.caption}
+          draggable={false}
+          loading={big ? "eager" : "lazy"}
+          referrerPolicy="no-referrer"
+          onError={() => setBroken(src)}
+        />
+        {m.isVideo && !big && (
+          <span className="art-play">
+            <PlayIcon />
+          </span>
+        )}
+      </>
+    );
   }
   const d = parseDate(m.date);
   if (m.type === "ultrassom") {
@@ -23,7 +43,7 @@ export function PhotoArt({ m, big = false }: { m: Moment; big?: boolean }) {
     : `linear-gradient(135deg, hsl(${h} 62% 76%), hsl(${h + 40} 52% 52%))`;
   return (
     <div className="art" style={{ background }} role="img" aria-label={m.caption}>
-      <span className="art-icon">{m.type === "video" ? <PlayIcon /> : m.milestone ? <StarIcon /> : <CameraIcon />}</span>
+      <span className="art-icon">{m.type === "video" || m.isVideo ? <PlayIcon /> : m.milestone ? <StarIcon /> : <CameraIcon />}</span>
     </div>
   );
 }
