@@ -4,7 +4,8 @@ Site da família com a história do Dante, do primeiro ultrassom até hoje.
 
 - **Computador:** Rio da vida, uma linha horizontal com polaroids que balançam, inclinam em 3D e abrem em tela cheia.
 - **Celular:** Álbum de capítulos por idade, com modo histórias.
-- **Fotos:** ficam no Google Drive da família (etapa 2). Por enquanto o app usa momentos de exemplo em `src/lib/sample.ts`.
+- **Fotos:** vêm de uma pasta do Google Drive, lida direto no navegador depois do login com Google. Sem pasta conectada, o app mostra os momentos de exemplo de `src/lib/sample.ts`. Passo a passo: [docs/CONECTAR-DRIVE.md](docs/CONECTAR-DRIVE.md).
+- **Online:** https://mu1t4tr3t4.github.io/line-of-life/ (GitHub Pages, publicado a cada push na `main`).
 
 ## Rodar
 
